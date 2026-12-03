@@ -177,6 +177,12 @@
   var STORE = 'gia-sena-opened';
   // Secret preview for the author: add ?dokimi to the URL to open everything without saving.
   var TEST = /[?&]dokimi\b/.test(location.search);
+  // ?klisimo closes all doors again on this device (only affects this phone's saved state).
+  var RESET = /[?&]klisimo\b/.test(location.search);
+  if (RESET) {
+    try { localStorage.removeItem(STORE); } catch (e) {}
+    history.replaceState(null, '', location.pathname);
+  }
 
   var opened = loadOpened();
   var grid = document.getElementById('grid');
@@ -337,6 +343,7 @@
   }
 
   render(); tick(); setInterval(tick, 1000); snow(); installHint();
+  if (RESET) toast('Όλα τα κουτάκια έκλεισαν ξανά 🎁');
   if ('serviceWorker' in navigator) addEventListener('load', function () { navigator.serviceWorker.register('sw.js'); });
 })();
 </script>
